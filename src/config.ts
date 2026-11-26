@@ -42,8 +42,8 @@ export const CERTS = [
     short: 'SAA-C03',
     issuer: 'Amazon Web Services',
     detail: 'Designing resilient, secure and cost-optimized AWS architectures',
+    date: 'Nov 2026',
     color: 'var(--gold)',
-    inProgress: true, // shown with a "Soon" badge and not counted in the stats
   },
   {
     name: 'AWS Certified Cloud Practitioner',
@@ -161,7 +161,7 @@ export const JUTSU = [
     kanji: '土',
     name: 'Cloud & Networking',
     color: 'var(--earth)',
-    items: ['AWS (CLF-C02)', 'Serverless', 'FortiGate', 'CCNA', 'GNS3 / EVE-NG', 'Packet Tracer'],
+    items: ['AWS (SAA-C03)', 'Serverless', 'FortiGate', 'CCNA', 'GNS3 / EVE-NG', 'Packet Tracer'],
   },
   {
     nature: 'Yin–Yang',
@@ -175,6 +175,7 @@ export const JUTSU = [
 // CTF results ("Bingo Book"), newest first. `rank` is the team placement; leave it out for events I organized.
 // Years for older events are approximate (from LinkedIn post dates).
 export const CTF_RESULTS = [
+  { event: 'UNINTENDED CTF 2.0', year: 2026, rank: 2, team: 'PixelPioneers25' },
   { event: 'Click2Trace CTF', year: 2026, rank: 2, team: 'PixelPioneers25', points: 24840, organizer: '0TR4C3 × 0_clicks' },
   { event: 'Securicon CTF Finals', year: 2026, rank: 1, team: '0_2_H (Zero to Hero)', organizer: 'Securinets ISI × Securinets ISET Zaghouan', note: 'Scenario-based finals, after also winning the Jeopardy qualifiers' },
   { event: 'CyberSummit 4.0 CTF', year: 2026, rank: 2, team: 'PixelPioneers25', points: 18592, organizer: 'CyberTrace ISSATSo × CyberTrace ESPITA', note: 'Mainly web, plus crypto and misc' },
