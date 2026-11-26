@@ -175,6 +175,8 @@ export const JUTSU = [
 // CTF results ("Bingo Book"), newest first. `rank` is the team placement; leave it out for events I organized.
 // Years for older events are approximate (from LinkedIn post dates).
 export const CTF_RESULTS = [
+  { event: 'MENA Securinets CTF Finals', year: 2026, pending: true, team: 'PixelPioneers25', organizer: 'Securinets', note: 'Result to come' },
+  { event: 'MENA Securinets CTF Quals', year: 2026, rank: 11, team: 'PixelPioneers25', organizer: 'Securinets', note: 'Qualified for the finals' },
   { event: 'UNINTENDED CTF 2.0', year: 2026, rank: 2, team: 'PixelPioneers25' },
   { event: 'Click2Trace CTF', year: 2026, rank: 2, team: 'PixelPioneers25', points: 24840, organizer: '0TR4C3 × 0_clicks' },
   { event: 'Securicon CTF Finals', year: 2026, rank: 1, team: '0_2_H (Zero to Hero)', organizer: 'Securinets ISI × Securinets ISET Zaghouan', note: 'Scenario-based finals, after also winning the Jeopardy qualifiers' },

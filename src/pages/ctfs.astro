@@ -40,7 +40,7 @@ const years = [...new Set(CTF_RESULTS.map((r) => r.year))];
         <div class="results">
           {CTF_RESULTS.filter((r) => r.year === y).map((r) => (
             <article class:list={['result', { podium: r.rank && r.rank <= 3 }]}>
-              <Medal rank={r.rank} />
+              <Medal rank={r.rank} pending={r.pending} />
               <div class="body">
                 <h3>{r.link ? <a href={r.link}>{r.event}</a> : r.event}</h3>
                 <p class="mono meta">
