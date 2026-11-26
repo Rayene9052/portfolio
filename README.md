@@ -1,4 +1,4 @@
-# Rayene Knani · Shinobi of the Web
+# Rayene Knani · Security Engineer & CTF Player
 
 Personal site and blog for CTF writeups ("scrolls") and projects ("missions"). It uses a dark, Naruto Shippuden-inspired theme with original SVG art: a blood moon with a turning eye pattern, red clouds, crows, a headband logo, falling leaves and chakra embers.
 

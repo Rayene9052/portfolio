@@ -2,7 +2,7 @@
 export const SITE = {
   name: 'Rayene Knani',
   handle: 'Rayene9052',
-  title: 'Rayene Knani · Shinobi of the Web',
+  title: 'Rayene Knani · Security Engineer & CTF Player',
   description:
     'CTF writeups, security research and engineering projects by Rayene Knani, Networks & Telecom engineering student at INSAT, CRTP, CTF player at PixelPioneers25.',
   tagline: 'AppSec · Red team (CRTP) · DevOps · Cloud',
