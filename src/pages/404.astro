@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Sharingan from '../components/Sharingan.astro';
+---
+<Base title="Lost in a genjutsu" description="This page doesn't exist.">
+  <section class="container lost">
+    <Sharingan size={200} speed="3s" />
+    <p class="mono code">404 · genjutsu detected</p>
+    <h1 class="display">This page is an illusion.</h1>
+    <p class="muted">Whatever you were looking for was never here. Release the genjutsu and head back to the village.</p>
+    <a class="btn" href="/">Kai! Back home</a>
+  </section>
+</Base>
+<style>
+  .lost { min-height: 70vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; padding-top: 40px; padding-bottom: 40px; }
+  .code { color: var(--red); letter-spacing: 0.2em; text-transform: uppercase; margin-top: 28px; }
+  h1 { font-weight: 400; font-size: clamp(1.8rem, 5vw, 3rem); margin: 0; }
+  .lost p.muted { max-width: 480px; margin: 8px 0 24px; }
+</style>

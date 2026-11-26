@@ -1,0 +1,137 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import Medal from '../components/Medal.astro';
+import { COMMUNITY, CTF_RESULTS, HTB_MACHINES, SITE } from '../config';
+
+const placed = CTF_RESULTS.filter((r) => r.rank);
+const count = (n: number) => placed.filter((r) => r.rank === n).length;
+const summary = [
+  { label: '1st place', value: count(1), tier: 'gold' },
+  { label: '2nd place', value: count(2), tier: 'silver' },
+  { label: '3rd place', value: count(3), tier: 'bronze' },
+  { label: 'HTB machines', value: HTB_MACHINES.length, tier: 't-htb', href: SITE.hackthebox },
+  { label: 'TryHackMe', value: SITE.thmRank, tier: 't-thm', href: SITE.tryhackme },
+];
+const years = [...new Set(CTF_RESULTS.map((r) => r.year))];
+---
+<Base title="Bingo Book" description={`CTF results, Hack The Box machines and community work by ${SITE.name} and team ${SITE.team}.`}>
+  <header class="page-hero">
+    <span class="bg-kanji kanji" aria-hidden="true">戦</span>
+    <div class="container">
+      <span class="mono eyebrow">CTF record</span>
+      <h1>Bingo Book</h1>
+      <p>CTFs, hackathons and machines, newest first. Most of them played with my team, {SITE.team}.</p>
+      <div class="summary">
+        {summary.map((s) => (
+          <a class:list={['sum', s.tier]} href={s.href} target={s.href ? '_blank' : undefined} rel="noopener">
+            <span class="v">{s.value}</span>
+            <span class="mono l">{s.label}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </header>
+
+  <section class="container">
+    {years.map((y) => (
+      <div class="year reveal">
+        <h2 class="yr">{y}</h2>
+        <div class="results">
+          {CTF_RESULTS.filter((r) => r.year === y).map((r) => (
+            <article class:list={['result', { podium: r.rank && r.rank <= 3 }]}>
+              <Medal rank={r.rank} />
+              <div class="body">
+                <h3>{r.link ? <a href={r.link}>{r.event}</a> : r.event}</h3>
+                <p class="mono meta">
+                  {r.organizer}
+                  {r.points && <span> · {r.points.toLocaleString('en-US')} pts</span>}
+                  {r.team !== SITE.team && <span> · team {r.team}</span>}
+                </p>
+                {r.note && <p class="note muted">{r.note}</p>}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <SectionTitle kanji="箱" eyebrow="Hack The Box" title="Machines Owned" />
+        <div class="plat">
+          <a class="btn btn-ghost" href={SITE.hackthebox} target="_blank" rel="noopener">HTB profile</a>
+          <a class="btn btn-ghost" href={SITE.tryhackme} target="_blank" rel="noopener">TryHackMe · {SITE.thmRank}</a>
+        </div>
+      </div>
+      <div class="htb">
+        {HTB_MACHINES.map((m) => (
+          <span class="box reveal"><span class="pwn mono">pwned</span>{m}</span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <SectionTitle kanji="志" eyebrow="Community" title="Giving Back" />
+      </div>
+      <div class="grid grid-3">
+        {COMMUNITY.map((c) => (
+          <div class="card comm reveal">
+            <h3>{c.title}</h3>
+            <p class="muted">{c.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .eyebrow { font-size: 0.85rem; color: var(--orange-2); }
+  .summary { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .sum { --c: var(--orange); display: block; min-width: 110px; padding: 4px 22px 4px 0; margin-right: 6px; border-right: 1px solid var(--border); }
+  .sum:last-child { border-right: 0; }
+  .sum .v { display: block; font-family: var(--font-head); font-weight: 800; font-size: 2rem; line-height: 1.1; color: var(--c); }
+  .sum .l { font-size: 0.8rem; color: var(--muted); }
+  .sum.gold { --c: #f6c445; }
+  .sum.silver { --c: #d5dae4; }
+  .sum.bronze { --c: #e39a5c; }
+  .sum.t-htb { --c: #9fef00; }
+  .sum.t-thm { --c: #ff5a6e; }
+  a.sum { color: inherit; }
+  a.sum[href]:hover { transform: translateY(-2px); }
+  .sum { transition: transform 0.2s; }
+
+  .year { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 24px; margin-bottom: 36px; }
+  .yr { font-family: var(--font-head); font-weight: 800; font-size: 1.8rem; color: var(--red); margin: 6px 0 0; position: sticky; top: calc(var(--nav-h) + 20px); align-self: start; }
+  .results { display: grid; gap: 12px; }
+  .result { display: flex; gap: 18px; align-items: center; padding: 16px 20px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); transition: border-color 0.2s, transform 0.2s; }
+  .result:hover { border-color: var(--border-strong); }
+  .podium { border-left: 3px solid #c99a2e; }
+  .body { min-width: 0; }
+  .result h3 { margin: 0; font-size: 1.08rem; }
+  .result h3 a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 122, 26, 0.5); text-underline-offset: 3px; }
+  .meta { margin: 3px 0 0; font-size: 0.75rem; color: var(--orange-2); }
+  .note { margin: 4px 0 0; font-size: 0.88rem; }
+
+  .plat { display: flex; gap: 10px; flex-wrap: wrap; }
+  .plat .btn { padding: 9px 16px; font-size: 0.85rem; }
+  .htb { display: flex; flex-wrap: wrap; gap: 10px; }
+  .box { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 8px; border-radius: 4px; border: 1px solid var(--border); font-weight: 500; }
+  .pwn { font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: #0b1206; background: #9fef00; padding: 2px 6px; border-radius: 4px; }
+  .comm { padding: 22px; }
+  .comm:hover { transform: none; }
+  .comm h3 { font-size: 1.05rem; margin-bottom: 6px; }
+  .comm p { margin: 0; font-size: 0.93rem; }
+
+  @media (max-width: 640px) {
+    .year { grid-template-columns: 1fr; gap: 10px; }
+    .yr { position: static; }
+    .result { padding: 14px; gap: 14px; }
+  }
+</style>

@@ -1,0 +1,8 @@
+---
+interface Props { size?: number }
+const { size = 18 } = Astro.props;
+---
+<svg class="shuriken" width={size} height={size} viewBox="-20 -20 40 40" aria-hidden="true">
+  <path d="M0,-19 L5,-5 L19,0 L5,5 L0,19 L-5,5 L-19,0 L-5,-5 Z" fill="currentColor" />
+  <circle r="3.4" fill="var(--bg)" />
+</svg>

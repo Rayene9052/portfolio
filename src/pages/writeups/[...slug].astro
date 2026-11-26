@@ -1,0 +1,28 @@
+---
+import { render } from 'astro:content';
+import Post from '../../layouts/Post.astro';
+import { formatDate, getWriteups, rankOf, readingTime } from '../../utils';
+
+export async function getStaticPaths() {
+  const writeups = await getWriteups();
+  return writeups.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+---
+<Post
+  title={d.title}
+  description={d.description}
+  eyebrow={`${d.ctf} · ${d.category}`}
+  rank={rankOf(d.difficulty)}
+  meta={[formatDate(d.date), `${readingTime(entry.body)} min read`, ...(d.difficulty ? [d.difficulty] : [])]}
+  tags={d.tags}
+  headings={headings}
+  links={d.source ? [{ href: d.source, label: 'Source & solver', icon: 'github' }] : []}
+  back={{ href: '/writeups/', label: 'All scrolls' }}
+  kanji="巻"
+>
+  <Content />
+</Post>

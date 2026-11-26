@@ -1,0 +1,117 @@
+---
+// Shared reading layout for writeups ("scrolls") and project reports ("missions").
+import Base from './Base.astro';
+import RankBadge from '../components/RankBadge.astro';
+import Icon from '../components/Icon.astro';
+import type { Rank } from '../utils';
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow: string;
+  rank?: Rank;
+  meta: string[];
+  tags: string[];
+  headings: MarkdownHeading[];
+  links: { href: string; label: string; icon: 'github' | 'external' }[];
+  back: { href: string; label: string };
+  kanji: string;
+}
+const { title, description, eyebrow, rank, meta, tags, headings, links, back, kanji } = Astro.props;
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+<Base title={title} description={description} type="article">
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+  <header class="page-hero">
+    <span class="bg-kanji kanji" aria-hidden="true">{kanji}</span>
+    <div class="container narrow">
+      <a class="back mono" href={back.href}>← {back.label}</a>
+      <div class="title-row">
+        <RankBadge rank={rank} size="lg" />
+        <div>
+          <span class="eyebrow mono">{eyebrow}</span>
+          <h1>{title}</h1>
+        </div>
+      </div>
+      <p>{description}</p>
+      <div class="meta mono">{meta.map((m) => <span>{m}</span>)}</div>
+      <div class="row">
+        <div class="tags">{tags.map((t) => <span class="tag">#{t}</span>)}</div>
+        <div class="ext">
+          {links.map((l) => (
+            <a class="btn btn-ghost small" href={l.href} target="_blank" rel="noopener"><Icon name={l.icon} size={16} /> {l.label}</a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class:list={['container', 'layout', { 'no-toc': toc.length < 3 }]}>
+    <article class="prose">
+      <slot />
+    </article>
+    {toc.length >= 3 && (
+      <aside class="toc">
+        <p class="mono toc-title">Contents</p>
+        <ol>
+          {toc.map((h) => (
+            <li class={`d${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>
+          ))}
+        </ol>
+      </aside>
+    )}
+  </div>
+</Base>
+
+<style>
+  .progress { position: fixed; top: var(--nav-h); left: 0; right: 0; height: 3px; z-index: 60; }
+  #progress-bar { display: block; height: 100%; width: 0; background: var(--red); }
+  .narrow { max-width: 980px; }
+  .back { font-size: 0.82rem; color: var(--muted); }
+  .back:hover { color: var(--orange); }
+  .title-row { display: flex; align-items: center; gap: 22px; margin-top: 22px; }
+  .title-row h1 { margin: 4px 0 0; font-family: var(--font-body); font-weight: 800; letter-spacing: -0.02em; font-size: clamp(1.8rem, 4.2vw, 2.8rem); }
+  .eyebrow { font-size: 0.85rem; color: var(--orange-2); }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.8rem; color: var(--muted); margin: 14px 0 18px; }
+  .meta span:not(:last-child)::after { content: '·'; margin-left: 18px; color: var(--faint); }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .ext { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn.small { padding: 8px 14px; font-size: 0.85rem; }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 56px; padding-top: 24px; padding-bottom: 40px; max-width: 1180px; }
+  .layout.no-toc { grid-template-columns: minmax(0, 1fr); max-width: 980px; }
+  .toc { position: sticky; top: calc(var(--nav-h) + 30px); align-self: start; padding: 4px 0 4px 18px; border-left: 1px solid var(--border); max-height: calc(100vh - var(--nav-h) - 60px); overflow: auto; }
+  .toc-title { margin: 0 0 10px; font-size: 0.8rem; color: var(--muted); }
+  .toc ol { list-style: none; margin: 0; padding: 0; font-size: 0.86rem; }
+  .toc li { margin: 6px 0; }
+  .toc li.d3 { padding-left: 14px; font-size: 0.82rem; }
+  .toc a { color: var(--muted); display: block; border-left: 2px solid transparent; padding-left: 10px; margin-left: -12px; }
+  .toc a:hover, .toc a.active { color: #fff; border-left-color: var(--orange); }
+
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .toc { display: none; }
+  }
+  @media (max-width: 560px) {
+    .title-row { flex-direction: column; align-items: flex-start; gap: 12px; }
+  }
+</style>
+
+<script>
+  const bar = document.getElementById('progress-bar')!;
+  const tocLinks = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = `${max > 0 ? (scrollY / max) * 100 : 0}%`;
+    let current: HTMLAnchorElement | undefined;
+    for (const a of tocLinks) {
+      const el = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+      if (el && el.getBoundingClientRect().top < 140) current = a;
+    }
+    tocLinks.forEach((a) => a.classList.toggle('active', a === current));
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>

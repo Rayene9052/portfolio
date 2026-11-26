@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import WriteupRow from '../../components/WriteupRow.astro';
+import { getWriteups } from '../../utils';
+
+const writeups = await getWriteups();
+const categories = [...new Set(writeups.map((w) => w.data.category))].sort();
+const ctfs = [...new Set(writeups.map((w) => w.data.ctf))];
+---
+<Base title="Scrolls" description="CTF writeups: web, crypto, reverse, forensics and more.">
+  <header class="page-hero">
+    <span class="bg-kanji kanji" aria-hidden="true">巻</span>
+    <div class="container">
+      <span class="mono eyebrow">{writeups.length} writeups · {ctfs.length} events</span>
+      <h1>CTF Writeups</h1>
+      <p>Exploit chains, root causes and fixes. Difficulty is shown as a mission rank, from D (warmup) to S.</p>
+    </div>
+  </header>
+
+  <section class="container">
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filter by category">
+        <button class="chip active" data-filter="all">All</button>
+        {categories.map((c) => <button class="chip" data-filter={c.toLowerCase()}>{c}</button>)}
+      </div>
+      <input id="search" class="search mono" type="search" placeholder="Search by CTF, bug class, tag…" aria-label="Search writeups" />
+    </div>
+
+    <div class="legend mono">
+      <span><i style="--c:var(--rank-d)"></i>D · easy</span>
+      <span><i style="--c:var(--rank-c)"></i>C · easy-medium</span>
+      <span><i style="--c:var(--rank-b)"></i>B · medium</span>
+      <span><i style="--c:var(--rank-a)"></i>A · hard</span>
+      <span><i style="--c:var(--rank-s)"></i>S · insane</span>
+      <span><i style="--c:#bfb8cf"></i>巻 · unrated or event recap</span>
+    </div>
+
+    <div id="list">
+      {writeups.map((w) => <WriteupRow entry={w} />)}
+    </div>
+    <p id="empty" class="empty muted" hidden>No scroll matches that search. Try another jutsu.</p>
+  </section>
+</Base>
+
+<style>
+  .eyebrow { font-size: 0.85rem; color: var(--orange-2); }
+  .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font: 500 0.88rem var(--font-body); color: var(--muted); background: none; border: 1px solid var(--border); padding: 6px 14px; border-radius: 4px; cursor: pointer; transition: 0.15s; }
+  .chip:hover { color: #fff; border-color: var(--border-strong); }
+  .chip.active { color: #160800; background: var(--orange); border-color: var(--orange); }
+  .search { width: min(100%, 300px); padding: 10px 14px; border-radius: 4px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.85rem; }
+  .search:focus { outline: none; border-color: var(--orange); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.72rem; color: var(--faint); margin-bottom: 26px; }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; background: var(--c); margin-right: 6px; transform: rotate(45deg); }
+  .empty { text-align: center; padding: 40px 0; }
+</style>
+
+<script>
+  const cards = [...document.querySelectorAll<HTMLElement>('#list > article')];
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')];
+  const search = document.getElementById('search') as HTMLInputElement;
+  const empty = document.getElementById('empty')!;
+  let filter = 'all';
+
+  const apply = () => {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    for (const c of cards) {
+      const ok = (filter === 'all' || c.dataset.category === filter) && (!q || c.dataset.search!.includes(q));
+      c.hidden = !ok;
+      if (ok) shown++;
+    }
+    empty.hidden = shown > 0;
+  };
+
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      chips.forEach((c) => c.classList.toggle('active', c === chip));
+      filter = chip.dataset.filter!;
+      apply();
+    }),
+  );
+  search.addEventListener('input', apply);
+</script>

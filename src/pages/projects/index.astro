@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects } from '../../utils';
+
+const projects = await getProjects();
+---
+<Base title="Missions" description="Projects: AppSec tooling, cloud architecture, web apps and machine learning.">
+  <header class="page-hero">
+    <span class="bg-kanji kanji" aria-hidden="true">任</span>
+    <div class="container">
+      <span class="mono eyebrow">{projects.length} projects</span>
+      <h1>Projects</h1>
+      <p>Security tooling, detection engineering, cloud architecture and a few web and ML builds.</p>
+    </div>
+  </header>
+  <section class="container">
+    <div class="grid grid-3">
+      {projects.map((p) => <ProjectCard entry={p} />)}
+    </div>
+  </section>
+</Base>
+<style>
+  .eyebrow { font-size: 0.85rem; color: var(--orange-2); }
+</style>

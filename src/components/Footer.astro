@@ -1,0 +1,42 @@
+---
+import Icon from './Icon.astro';
+import Sharingan from './Sharingan.astro';
+import { SITE } from '../config';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container inner">
+    <div class="left">
+      <Sharingan size={38} speed="10s" />
+      <div>
+        <p class="quote display">Never give up. That's the ninja way.</p>
+        <p class="muted small">© {year} {SITE.name} · Built with Astro, served by nginx in Docker.</p>
+      </div>
+    </div>
+    <div class="right">
+      <a href={SITE.github} target="_blank" rel="noopener" aria-label="GitHub"><Icon name="github" size={20} /></a>
+      <a href={SITE.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><Icon name="linkedin" size={20} /></a>
+      {SITE.email && <a href={`mailto:${SITE.email}`} aria-label="Email"><Icon name="mail" size={20} /></a>}
+      <a class="txt htb" href={SITE.hackthebox} target="_blank" rel="noopener" aria-label="Hack The Box profile">HTB</a>
+      <a class="txt thm" href={SITE.tryhackme} target="_blank" rel="noopener" aria-label="TryHackMe profile">THM</a>
+      <a href="/rss.xml" aria-label="RSS feed"><Icon name="rss" size={18} /></a>
+    </div>
+  </div>
+  <p class="container disclaimer">
+    Naruto-inspired fan styling for a personal site. Naruto © Masashi Kishimoto / Shueisha. All artwork on this site is original.
+  </p>
+</footer>
+<style>
+  .footer { position: relative; z-index: 1; border-top: 1px solid var(--border); background: rgba(7, 7, 11, 0.85); padding: 32px 0 20px; margin-top: 40px; }
+  .inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .left { display: flex; align-items: center; gap: 16px; }
+  .quote { margin: 0; font-size: 1rem; color: var(--orange-2); }
+  .small { margin: 2px 0 0; font-size: 0.82rem; }
+  .right { display: flex; flex-wrap: wrap; gap: 8px; }
+  .right a { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--border); color: var(--muted); transition: 0.2s; }
+  .right a:hover { color: #fff; border-color: var(--orange); box-shadow: 0 0 18px -4px rgba(255, 122, 26, 0.6); }
+  .right a.txt { width: auto; padding: 0 12px; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; }
+  .right a.htb:hover { border-color: #9fef00; color: #9fef00; box-shadow: 0 0 18px -4px rgba(159, 239, 0, 0.6); }
+  .right a.thm:hover { border-color: #e2394f; color: #ff5a6e; box-shadow: 0 0 18px -4px rgba(226, 57, 79, 0.6); }
+  .disclaimer { margin-top: 18px; font-size: 0.72rem; color: var(--faint); }
+</style>

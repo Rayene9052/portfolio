@@ -1,0 +1,159 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import WriteupRow from '../components/WriteupRow.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { CERTS, CTF_RESULTS, HTB_MACHINES, JUTSU, SITE } from '../config';
+import { getProjects, getWriteups } from '../utils';
+
+const writeups = await getWriteups();
+const projects = await getProjects();
+const podiums = CTF_RESULTS.filter((r) => r.rank && r.rank <= 3);
+const earned = CERTS.filter((c) => !c.inProgress);
+
+const stats = [
+  { label: 'Writeups', value: writeups.length },
+  { label: 'Projects', value: projects.length },
+  { label: 'Podiums', value: podiums.length },
+  { label: 'Certifications', value: earned.length },
+];
+const ordinal = (n: number) => (n === 1 ? '1st' : n === 2 ? '2nd' : n === 3 ? '3rd' : `${n}th`);
+---
+<Base>
+  <Hero stats={stats} />
+
+  <section class="section">
+    <div class="container two">
+      <div>
+        <div class="section-head">
+          <SectionTitle kanji="巻" title="Latest writeups" />
+          <a class="link-arrow" href="/writeups/">All {writeups.length}</a>
+        </div>
+        <div>
+          {writeups.slice(0, 6).map((w) => <WriteupRow entry={w} />)}
+        </div>
+      </div>
+
+      <aside>
+        <div class="section-head">
+          <SectionTitle kanji="戦" title="Recent podiums" />
+          <a class="link-arrow" href="/ctfs/">Full record</a>
+        </div>
+        <ol class="board">
+          {podiums.slice(0, 7).map((r) => (
+            <li>
+              <span class:list={['place', `p${r.rank}`]}>{ordinal(r.rank!)}</span>
+              <span class="ev">{r.link ? <a href={r.link}>{r.event}</a> : r.event}</span>
+              <span class="yr mono">{r.year}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="side-note">
+          Also <a href={SITE.hackthebox} target="_blank" rel="noopener">{HTB_MACHINES.length} Hack The Box machines</a>
+          and <a href={SITE.tryhackme} target="_blank" rel="noopener">TryHackMe {SITE.thmRank}</a>.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <SectionTitle kanji="任" title="Selected projects" />
+        <a class="link-arrow" href="/projects/">All projects</a>
+      </div>
+      <div class="grid grid-3">
+        {projects.slice(0, 3).map((p) => <ProjectCard entry={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two">
+      <div>
+        <div class="section-head">
+          <SectionTitle kanji="術" title="What I work with" />
+        </div>
+        <dl class="skills">
+          {JUTSU.map((j) => (
+            <div style={`--c:${j.color}`}>
+              <dt><span class="kanji">{j.kanji}</span>{j.name}</dt>
+              <dd>{j.items.join(', ')}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <aside>
+        <div class="section-head">
+          <SectionTitle kanji="証" title="Certifications" />
+        </div>
+        <ul class="certs">
+          {CERTS.map((c) => (
+            <li>
+              <span class="code mono">{c.short}</span>
+              <span>
+                {c.name}
+                <span class="by">{c.issuer}{c.inProgress ? ' · in progress' : c.date ? ` · ${c.date}` : ''}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact">
+        <h2>Looking for a final year project in cybersecurity or DevOps.</h2>
+        <p class="muted">
+          I'm an engineering student in Networks & Telecommunications at {SITE.school}, with internships in AppSec, DevOps
+          and network security behind me. If you have an FYP, a CTF or an AppSec role in mind, write to me.
+        </p>
+        <div class="cta">
+          {SITE.email && <a class="btn" href={`mailto:${SITE.email}`}>{SITE.email}</a>}
+          <a class="btn btn-ghost" href="/about/">About me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .two { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+
+  .board { list-style: none; margin: 0; padding: 0; }
+  .board li { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--border); }
+  .place { font-family: var(--font-head); font-weight: 800; font-size: 0.95rem; }
+  .p1 { color: #f6c445; }
+  .p2 { color: #cfd5e0; }
+  .p3 { color: #e39a5c; }
+  .ev { font-size: 0.95rem; }
+  .ev a { color: var(--text); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+  .ev a:hover { color: #fff; text-decoration-color: var(--orange); }
+  .yr { font-size: 0.75rem; color: var(--faint); }
+  .side-note { margin: 16px 0 0; font-size: 0.88rem; color: var(--muted); }
+
+  .skills { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 32px; }
+  .skills dt { display: flex; align-items: center; gap: 10px; font-weight: 600; margin-bottom: 4px; }
+  .skills .kanji { color: var(--c); font-size: 1.05rem; min-width: 1.6em; }
+  .skills dd { margin: 0 0 0 calc(1.6em + 10px); font-size: 0.9rem; color: var(--muted); }
+
+  .certs { list-style: none; margin: 0; padding: 0; }
+  .certs li { display: flex; gap: 14px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 0.93rem; }
+  .code { flex-shrink: 0; min-width: 64px; font-size: 0.72rem; color: var(--orange-2); }
+  .by { display: block; font-size: 0.8rem; color: var(--faint); }
+
+  .contact { max-width: 720px; border-left: 3px solid var(--red); padding: 6px 0 6px 26px; }
+  .contact h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom: 10px; }
+  .contact p { margin: 0 0 22px; }
+  .contact .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    .two { grid-template-columns: 1fr; gap: 48px; }
+  }
+  @media (max-width: 560px) {
+    .skills { grid-template-columns: 1fr; }
+  }
+</style>

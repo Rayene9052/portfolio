@@ -1,0 +1,23 @@
+---
+// A forehead-protector plate with a spiral crest. `scratched` adds the rogue-ninja slash.
+import { spiralPath } from '../utils';
+interface Props { width?: number; scratched?: boolean }
+const { width = 64, scratched = false } = Astro.props;
+const spiral = spiralPath(2.4, 0.2, 1.05);
+---
+<svg class="headband" width={width} height={width * 0.5} viewBox="0 0 100 50" aria-hidden="true">
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9eef5" />
+      <stop offset=".45" stop-color="#9aa6b6" />
+      <stop offset="1" stop-color="#5b6575" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="4" width="96" height="42" rx="6" fill="url(#metal)" stroke="#2b313b" stroke-width="2" />
+  {[10, 90].map((x) => [12, 38].map((y) => <circle cx={x} cy={y} r="2.2" fill="#3a414d" />))}
+  <g transform="translate(50 25)">
+    <path d={spiral} fill="none" stroke="#1d222a" stroke-width="3" stroke-linecap="round" />
+    <path d="M7,10 L17,15 L12,4" fill="none" stroke="#1d222a" stroke-width="3" stroke-linejoin="round" />
+  </g>
+  {scratched && <path d="M16,27 L84,22" stroke="#e0263f" stroke-width="3" stroke-linecap="round" />}
+</svg>

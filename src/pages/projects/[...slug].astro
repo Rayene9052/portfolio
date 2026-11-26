@@ -1,0 +1,32 @@
+---
+import { render } from 'astro:content';
+import Post from '../../layouts/Post.astro';
+import { formatDate, getProjects } from '../../utils';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+const links = [
+  ...(d.repo ? [{ href: d.repo, label: 'Source', icon: 'github' as const }] : []),
+  ...(d.demo ? [{ href: d.demo, label: 'Live demo', icon: 'external' as const }] : []),
+];
+---
+<Post
+  title={d.title}
+  description={d.description}
+  eyebrow="Mission report"
+  rank={d.rank}
+  meta={[formatDate(d.date), d.stack.slice(0, 3).join(' / ')]}
+  tags={d.stack}
+  headings={headings}
+  links={links}
+  back={{ href: '/projects/', label: 'All missions' }}
+  kanji="任"
+>
+  <Content />
+</Post>

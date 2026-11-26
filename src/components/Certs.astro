@@ -1,0 +1,64 @@
+---
+// Certifications rendered as ninja licence plates.
+import { CERTS } from '../config';
+interface Props { limit?: number }
+const { limit } = Astro.props;
+const certs = limit ? CERTS.slice(0, limit) : CERTS;
+---
+<div class="certs">
+  {certs.map((c, i) => (
+    <article class:list={['cert', 'reveal', { major: i < 3, soon: c.inProgress }]} style={`--c:${c.color}`}>
+      <div class="plate">{c.short}</div>
+      {c.inProgress && <span class="badge mono">in progress</span>}
+      <div class="info">
+        <span class="mono issuer">{c.issuer}{c.date && ` · ${c.date}`}</span>
+        <h3>{c.name}</h3>
+        <p class="muted">{c.detail}</p>
+      </div>
+    </article>
+  ))}
+</div>
+<style>
+  .certs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+  .cert {
+    position: relative;
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    padding: 18px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-left: 3px solid var(--c);
+    overflow: hidden;
+  }
+  .plate {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    min-width: 86px;
+    height: 58px;
+    padding: 0 10px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--c);
+    border: 1px solid color-mix(in srgb, var(--c) 50%, transparent);
+  }
+  .soon { border-style: dashed; }
+  .soon .plate { border-style: dashed; }
+  .badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 0.72rem;
+    padding: 1px 7px;
+    border-radius: 3px;
+    color: var(--c);
+    border: 1px solid var(--c);
+  }
+  .soon .info { padding-top: 14px; }
+  .issuer { font-size: 0.78rem; color: var(--muted); }
+  h3 { margin: 2px 0 2px; font-size: 1.02rem; line-height: 1.3; }
+  p { margin: 0; font-size: 0.85rem; }
+</style>

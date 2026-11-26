@@ -1,0 +1,32 @@
+---
+// Placement badge: gold/silver/bronze coins for podiums, a plain plate otherwise.
+interface Props { rank?: number; size?: number }
+const { rank, size = 46 } = Astro.props;
+const tier = rank === 1 ? 'gold' : rank === 2 ? 'silver' : rank === 3 ? 'bronze' : rank ? 'plain' : 'host';
+const label = rank ? (rank === 1 ? '1st' : rank === 2 ? '2nd' : rank === 3 ? '3rd' : `${rank}th`) : '志';
+---
+<span class:list={['medal', tier]} style={`--s:${size}px`} title={rank ? `${label} place` : 'Organized'}>
+  <span class:list={[{ kanji: !rank }]}>{label}</span>
+</span>
+<style>
+  .medal {
+    --c1: #3a3a52;
+    --c2: #1a1a26;
+    flex-shrink: 0;
+    display: inline-grid;
+    place-items: center;
+    width: var(--s);
+    height: var(--s);
+    border-radius: 50%;
+    font-family: var(--font-head);
+    font-size: calc(var(--s) * 0.3);
+    color: #120a02;
+    background: var(--c2);
+    font-weight: 800;
+  }
+  .gold { --c1: #ffe08a; --c2: #d99a1c; }
+  .silver { --c1: #f2f4f8; --c2: #8d96a8; }
+  .bronze { --c1: #f2b27a; --c2: #9a5422; }
+  .plain { color: var(--text); }
+  .host { --c1: #ff9a52; --c2: #c3172f; color: #fff; font-size: calc(var(--s) * 0.42); }
+</style>

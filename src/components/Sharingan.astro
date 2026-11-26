@@ -1,0 +1,32 @@
+---
+// Three-tomoe eye drawn from scratch. `spin` rotates the tomoe ring.
+interface Props { size?: number | string; spin?: boolean; class?: string; speed?: string }
+const { size = 120, spin = true, class: cls = '', speed = '6s' } = Astro.props;
+const tomoe = [0, 120, 240];
+---
+<svg class:list={['sharingan', cls, { spin }]} width={size} height={size} viewBox="-50 -50 100 100" aria-hidden="true" style={`--speed:${speed}`}>
+  <defs>
+    <radialGradient id="iris" cx="0" cy="0" r="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff3b4f" />
+      <stop offset="0.7" stop-color="#c3102a" />
+      <stop offset="1" stop-color="#5d0612" />
+    </radialGradient>
+  </defs>
+  <circle r="48" fill="url(#iris)" stroke="#16060a" stroke-width="3" />
+  <circle r="29" fill="none" stroke="#2a050c" stroke-width="1.6" opacity=".75" />
+  <g class="ring">
+    {tomoe.map((a) => (
+      <g transform={`rotate(${a}) translate(0 -29)`}>
+        <circle r="6.6" fill="#0b0204" />
+        <path d="M6.5,0.6 C6.8,8 2,13.5 -8,15 C-3,10.5 -1.2,8 -0.6,6.5 Z" fill="#0b0204" />
+      </g>
+    ))}
+  </g>
+  <circle r="9.5" fill="#0b0204" />
+  <circle cx="-14" cy="-18" r="5" fill="#fff" opacity=".18" />
+</svg>
+<style>
+  .sharingan { display: block; filter: drop-shadow(0 0 18px rgba(224, 38, 63, 0.55)); }
+  .spin .ring { animation: spin var(--speed) linear infinite; transform-origin: 0 0; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>

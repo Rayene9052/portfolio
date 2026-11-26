@@ -1,0 +1,255 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import Headband from '../components/Headband.astro';
+import Sharingan from '../components/Sharingan.astro';
+import Certs from '../components/Certs.astro';
+import Icon from '../components/Icon.astro';
+import { EDUCATION, EXPERIENCE, JUTSU, SITE } from '../config';
+
+// CTF and project milestones, newest first.
+const timeline = [
+  { date: 'Soon', title: 'AWS Solutions Architect – Associate', text: 'In progress: the next license after CRTP and Cloud Practitioner.' },
+  { date: 'Oct 2026', title: 'CRTP and C3SA', text: 'Passed Altered Security\'s 25-hour hands-on Active Directory exam, plus CyberWarFare Labs\' C3SA.' },
+  { date: 'Oct 2026', title: 'AWS Solutions Architect project', text: 'Serverless REST API with Cognito, DynamoDB, WAF and X-Ray, designed against the Well-Architected Framework.' },
+  { date: 'Sep 2026', title: 'AWS Cloud Practitioner · INFERNO CTF v2', text: 'Earned CLF-C02, and wrote up the INFERNO web category.' },
+  { date: '2026', title: 'Click2Trace CTF · 2nd place', text: 'PixelPioneers25 finished on 24,840 points, 310 behind first.' },
+  { date: 'Jun 2026', title: 'Intelligent EDR · end-of-year project', text: 'Sysmon, ELK, Sigma mapped to MITRE ATT&CK, ML risk scoring and automated response.' },
+  { date: '2026', title: 'Securicon Finals · 1st place', text: 'Won both the Jeopardy qualifiers and the scenario-based finals with team 0_2_H.' },
+  { date: '2026', title: 'CyberSummit 4.0 CTF · 2nd place', text: 'Mainly web, plus crypto and misc.' },
+  { date: 'Mar 2026', title: 'Organizer · Pioneers25 CTF', text: '346 players, 173 teams and 73 challenges. I wrote the web category.' },
+  { date: '2025', title: 'Unbreaking News Hackathon · 2nd place', text: 'Histified: image forensics, NLP and blockchain-backed proofs for journalists.' },
+  { date: '2025', title: 'DarkNets CTF 2.0 · 1st place', text: 'Captained PixelPioneers25 to 30,820 points and 74 solves.' },
+  { date: '2025', title: 'FL1TZ CTF · 2nd of 117', text: 'Scored 6,464 of the team\'s 14,497 points as captain.' },
+];
+const card = [
+  ['Name', SITE.name],
+  ['Alias', `@${SITE.handle}`],
+  ['Village', SITE.location],
+  ['Academy', `${SITE.school} · RT`],
+  ['Team', SITE.team],
+  ['Licenses', 'CRTP · C3SA · AWS CCP'],
+  ['Status', 'Seeking FYP'],
+];
+---
+<Base title="Profile" description={`About ${SITE.name}: engineering student at ${SITE.school}, CRTP, CTF player and AppSec engineer.`}>
+  <header class="page-hero">
+    <span class="bg-kanji kanji" aria-hidden="true">忍</span>
+    <div class="container">
+      <span class="mono eyebrow">Ninja registration</span>
+      <h1>Profile</h1>
+      <p>Engineering student, CTF player and AppSec intern. The longer version is below.</p>
+    </div>
+  </header>
+
+  <section class="container profile">
+    <div class="id-card reveal">
+      <div class="id-top">
+        <Headband width={70} />
+        <span class="mono">忍 · Shinobi ID</span>
+      </div>
+      <div class="avatar-wrap">
+        <img src={SITE.avatar} alt={SITE.name} width="160" height="160" class="avatar" />
+        <Sharingan size={44} class="eye" />
+      </div>
+      <dl>
+        {card.map(([k, v]) => (
+          <div><dt class="mono">{k}</dt><dd>{v}</dd></div>
+        ))}
+      </dl>
+      <div class="id-links">
+        <a class="btn btn-ghost" href={SITE.github} target="_blank" rel="noopener"><Icon name="github" /> GitHub</a>
+        <a class="btn btn-ghost" href={SITE.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" /> LinkedIn</a>
+        <a class="btn btn-ghost" href={SITE.hackthebox} target="_blank" rel="noopener"><Icon name="flag" /> Hack The Box</a>
+        <a class="btn btn-ghost" href={SITE.tryhackme} target="_blank" rel="noopener"><Icon name="flag" /> THM · {SITE.thmRank}</a>
+        {SITE.email && <a class="btn wide" href={`mailto:${SITE.email}`}><Icon name="mail" /> Contact me</a>}
+      </div>
+    </div>
+
+    <div class="bio prose reveal">
+      <h2>Who I am</h2>
+      <p>
+        I'm <strong>{SITE.name}</strong>, an engineering student in <strong>Networks & Telecommunications</strong> at
+        INSAT, based in {SITE.location}. I work across <strong>cybersecurity, DevOps, cloud and networking</strong>,
+        with hands-on experience in application security, network security, CI/CD automation and vulnerability
+        assessment.
+      </p>
+      <p>
+        On the offensive side I hold the <strong>CRTP</strong> (Active Directory attack and defense) and play CTFs with
+        <strong> {SITE.team}</strong>, mostly in web exploitation. I also write challenges for our team's own CTF. On
+        the defensive and build side, I've made an AppSec platform with custom DAST and Semgrep rules, a Windows EDR
+        on the ELK stack, and a serverless AWS architecture.
+      </p>
+      <blockquote>
+        <p><strong>Currently looking for:</strong> a {SITE.lookingFor}.</p>
+      </blockquote>
+      <h2>What you'll find here</h2>
+      <ul>
+        <li><strong>Scrolls</strong>: CTF writeups with payloads, solver scripts and remediation notes.</li>
+        <li><strong>Missions</strong>: project reports covering architecture, decisions and lessons learned.</li>
+        <li>Notes on AppSec, Active Directory, detection engineering and DevOps as I learn.</li>
+      </ul>
+      <p class="langs mono">Languages · Arabic · French · English</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <SectionTitle kanji="職" eyebrow="Experience" title="Past Assignments" />
+      </div>
+      <div class="jobs">
+        {EXPERIENCE.map((e) => (
+          <article class="job card reveal">
+            <div class="job-head">
+              <div>
+                <h3>{e.company}</h3>
+                <span class="role">{e.role}</span>
+              </div>
+              <span class="mono when">{e.date}<br /><span class="muted">{e.place}</span></span>
+            </div>
+            <ul>{e.points.map((p) => <li>{p}</li>)}</ul>
+            {e.link && <a class="link-arrow" href={e.link}>Mission report</a>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="certs">
+    <div class="container">
+      <div class="section-head">
+        <SectionTitle kanji="証" eyebrow="Certifications" title="Ninja Licenses" />
+      </div>
+      <Certs />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-col">
+      <div>
+        <div class="section-head">
+          <SectionTitle kanji="学" eyebrow="Education" title="Academy" />
+        </div>
+        <div class="edu">
+          {EDUCATION.map((e) => (
+            <div class="edu-item card reveal">
+              <span class="mono when">{e.date}</span>
+              <h3>{e.school}</h3>
+              <p class="muted">{e.degree}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div>
+        <div class="section-head">
+          <SectionTitle kanji="歴" eyebrow="Timeline" title="Mission History" />
+        </div>
+        <ol class="timeline">
+          {timeline.map((t) => (
+            <li class="reveal">
+              <span class="mono when">{t.date}</span>
+              <h3>{t.title}</h3>
+              <p class="muted">{t.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <SectionTitle kanji="術" eyebrow="Skills" title="Chakra Natures" />
+      </div>
+      <div class="natures">
+        {JUTSU.map((j) => (
+          <div class="nat reveal" style={`--c:${j.color}`}>
+            <span class:list={['kanji', 'k', { long: j.kanji.length > 1 }]}>{j.kanji}</span>
+            <span class="n">{j.name}</span>
+            <span class="mono items">{j.items.join(' · ')}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .eyebrow { font-size: 0.85rem; color: var(--orange-2); }
+  .profile { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 48px; align-items: start; }
+
+  .id-card {
+    position: sticky;
+    top: calc(var(--nav-h) + 24px);
+    padding: 22px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 122, 26, 0.35);
+    background:
+      repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.015) 0 2px, transparent 2px 8px),
+      linear-gradient(180deg, #1d1712, #121018);
+    
+  }
+  .id-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--orange-2); letter-spacing: 0.15em; }
+  .avatar-wrap { position: relative; width: 160px; margin: 22px auto 18px; }
+  .avatar { border-radius: 50%; border: 3px solid var(--orange);  display: block; object-fit: cover; }
+  .avatar-wrap :global(.eye) { position: absolute; right: -6px; bottom: 4px; }
+  dl { margin: 0; display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  dl div { display: flex; justify-content: space-between; gap: 10px; padding: 9px 14px; background: #15121a; }
+  dt { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+  dd { margin: 0; font-size: 0.9rem; font-weight: 600; text-align: right; }
+  .id-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .id-links .btn { justify-content: center; padding: 10px; font-size: 0.88rem; }
+  .id-links .wide { grid-column: 1 / -1; }
+  .bio h2:first-child { margin-top: 0; }
+  .langs { font-size: 0.82rem; color: var(--muted); }
+
+  .jobs { display: grid; gap: 18px; }
+  .job { padding: 24px 26px; border-left: 3px solid var(--orange); }
+  .job:hover { transform: none; }
+  .job-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+  .job h3 { margin: 0; font-size: 1.25rem; }
+  .role { color: var(--orange-2); font-weight: 500; font-size: 0.95rem; }
+  .job .when { text-align: right; }
+  .job ul { margin: 14px 0 6px; padding-left: 20px; color: #d6d2e0; }
+  .job li { margin: 5px 0; }
+  .job li::marker { color: var(--orange); }
+
+  .when { font-size: 0.75rem; color: var(--orange); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1.3fr; gap: 56px; align-items: start; }
+  .edu { display: grid; gap: 14px; }
+  .edu-item { padding: 18px 20px; }
+  .edu-item h3 { margin: 4px 0 4px; font-size: 1.05rem; }
+  .edu-item p { margin: 0; font-size: 0.92rem; }
+
+  .timeline { list-style: none; margin: 0; padding: 0 0 0 28px; position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--red), var(--orange), transparent); }
+  .timeline li { position: relative; padding: 0 0 26px 18px; }
+  .timeline li::before {
+    content: '';
+    position: absolute;
+    left: -28px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    transform: rotate(45deg);
+    background: var(--bg);
+    border: 2px solid var(--orange);
+  }
+  .timeline h3 { margin: 4px 0 4px; font-size: 1.1rem; }
+  .timeline p { margin: 0; font-size: 0.93rem; }
+
+  .natures { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+  .nat { display: grid; grid-template-columns: 52px 1fr; grid-template-rows: auto auto; column-gap: 14px; padding: 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); border-left: 3px solid var(--c); }
+  .k { grid-row: span 2; font-size: 1.8rem; color: var(--c); display: grid; place-items: center; }
+  .k.long { font-size: 1.1rem; }
+  .n { font-weight: 600; }
+  .items { font-size: 0.75rem; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .profile, .two-col { grid-template-columns: 1fr; }
+    .id-card { position: static; max-width: 420px; }
+  }
+</style>

@@ -1,0 +1,13 @@
+---
+// Red cloud with a white outline: white circles drawn first, slightly larger red ones on top.
+interface Props { class?: string; width?: number }
+const { class: cls = '', width = 180 } = Astro.props;
+const blobs = [
+  [40, 62, 22], [70, 44, 28], [104, 40, 25], [132, 56, 22], [58, 74, 18], [96, 72, 22], [124, 74, 16],
+];
+---
+<svg class:list={['red-cloud', cls]} width={width} viewBox="0 0 170 100" aria-hidden="true">
+  <g fill="#f4f1f1">{blobs.map(([x, y, r]) => <circle cx={x} cy={y} r={r + 4} />)}</g>
+  <g fill="#c81d32">{blobs.map(([x, y, r]) => <circle cx={x} cy={y} r={r} />)}</g>
+  <path d="M60,52 q12,-12 26,-4 M98,50 q10,-10 22,0" fill="none" stroke="#f4f1f1" stroke-width="3" stroke-linecap="round" />
+</svg>

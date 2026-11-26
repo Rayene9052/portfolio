@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import RankBadge from './RankBadge.astro';
+import Icon from './Icon.astro';
+
+interface Props { entry: CollectionEntry<'projects'> }
+const { entry } = Astro.props;
+const { title, description, stack, repo, demo, rank, featured, date } = entry.data;
+---
+<article class:list={['card', 'mission', 'reveal', { featured }]}>
+  <div class="head">
+    <span class="label mono">{date.getFullYear()}{featured && ' · featured'}</span>
+    <RankBadge rank={rank} />
+  </div>
+  <h3><a href={`/projects/${entry.id}/`}>{title}</a></h3>
+  <p class="desc">{description}</p>
+  <div class="tags">{stack.map((s) => <span class="tag">{s}</span>)}</div>
+  <div class="links">
+    <a class="link-arrow" href={`/projects/${entry.id}/`}>Read more</a>
+    {repo && <a class="ext" href={repo} target="_blank" rel="noopener" aria-label="Source on GitHub"><Icon name="github" size={18} /></a>}
+    {demo && <a class="ext" href={demo} target="_blank" rel="noopener" aria-label="Live demo"><Icon name="external" size={18} /></a>}
+  </div>
+</article>
+<style>
+  .mission { padding: 24px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
+  .featured { border-top: 2px solid var(--red); }
+  .head { display: flex; justify-content: space-between; align-items: center; }
+  .label { font-size: 0.75rem; color: var(--muted); }
+  h3 { margin: 0; font-size: 1.3rem; }
+  h3 a { color: #fff; }
+  h3 a:hover { color: var(--orange-2); }
+  .desc { margin: 0; color: var(--muted); font-size: 0.95rem; flex: 1; }
+  .links { display: flex; align-items: center; gap: 14px; padding-top: 6px; border-top: 1px dashed var(--border); }
+  .links .link-arrow { margin-right: auto; padding-top: 8px; }
+  .ext { color: var(--muted); padding-top: 8px; display: inline-flex; }
+  .ext:hover { color: #fff; }
+</style>

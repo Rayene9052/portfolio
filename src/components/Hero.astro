@@ -1,0 +1,156 @@
+---
+import RedCloud from './RedCloud.astro';
+import Icon from './Icon.astro';
+import { SITE } from '../config';
+
+interface Props { stats: { label: string; value: string | number }[] }
+const { stats } = Astro.props;
+const tomoe = [0, 120, 240];
+const crows = [
+  { x: 120, y: 120, s: 1, d: '0s' },
+  { x: 170, y: 95, s: 0.7, d: '.3s' },
+  { x: 400, y: 150, s: 0.85, d: '.6s' },
+  { x: 440, y: 120, s: 0.6, d: '.15s' },
+];
+---
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="copy">
+      <p class="who">
+        <img class="me" src={SITE.avatar} alt="" width="52" height="52" />
+        <span>
+          <span class="handle mono">@{SITE.handle}</span>
+          <span class="muted">{SITE.school} · {SITE.location}</span>
+        </span>
+      </p>
+      <h1 class="name display">{SITE.name}</h1>
+      <p class="lead">
+        I break web apps and Active Directory, write CTF challenges for my team, and build tooling that proves a fix
+        actually fixed something.
+      </p>
+      <p class="creds">
+        CRTP · AWS CLF-C02 · captain of <a href="/ctfs/">{SITE.team}</a> · <a href={SITE.tryhackme} target="_blank" rel="noopener">TryHackMe {SITE.thmRank}</a>
+      </p>
+      <div class="cta">
+        <a class="btn" href="/writeups/">Read the writeups</a>
+        <a class="btn btn-ghost" href="/projects/">Projects</a>
+        <span class="links">
+          <a href={SITE.github} target="_blank" rel="noopener" aria-label="GitHub"><Icon name="github" size={20} /></a>
+          <a href={SITE.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><Icon name="linkedin" size={20} /></a>
+        </span>
+      </div>
+      <ul class="stats">
+        {stats.map((s) => (
+          <li><strong>{s.value}</strong> {s.label.toLowerCase()}</li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="scene" aria-hidden="true">
+      <svg class="moon-svg" viewBox="0 0 560 560">
+        <defs>
+          <radialGradient id="moon" cx="45%" cy="40%" r="65%">
+            <stop offset="0" stop-color="#ffc27a" />
+            <stop offset=".45" stop-color="#ff6a2b" />
+            <stop offset=".85" stop-color="#c3172f" />
+            <stop offset="1" stop-color="#7a0b1c" />
+          </radialGradient>
+          <clipPath id="moon-clip"><circle cx="280" cy="250" r="200" /></clipPath>
+        </defs>
+
+        <circle cx="280" cy="250" r="200" fill="url(#moon)" />
+        <g clip-path="url(#moon-clip)" opacity=".18" fill="#5b0816">
+          <circle cx="200" cy="180" r="34" />
+          <circle cx="350" cy="320" r="46" />
+          <circle cx="380" cy="160" r="18" />
+          <circle cx="230" cy="350" r="22" />
+        </g>
+
+        <!-- Eye pattern etched into the moon -->
+        <g transform="translate(280 250)" opacity=".42">
+          <circle r="120" fill="none" stroke="#3b0410" stroke-width="3" />
+          <circle r="190" fill="none" stroke="#3b0410" stroke-width="2" opacity=".6" />
+          <g class="moon-ring">
+            {tomoe.map((a) => (
+              <g transform={`rotate(${a}) translate(0 -120)`}>
+                <circle r="22" fill="#2a030b" />
+                <path d="M21.5,2 C22.5,26 6.5,44 -26,49 C-10,34 -4,26 -2,21.5 Z" fill="#2a030b" />
+              </g>
+            ))}
+          </g>
+          <circle r="34" fill="#2a030b" />
+        </g>
+
+        <!-- Cliff, dead tree and crows -->
+        <path
+          d="M0,560 L0,470 C40,455 70,470 110,450 C150,430 190,452 230,440 L260,438 L300,452 C340,446 360,470 410,462 C450,456 500,476 560,468 L560,560 Z"
+          fill="#050507"
+        />
+        <g stroke="#050507" stroke-linecap="round" fill="none">
+          <path d="M455,466 C452,430 462,400 450,360" stroke-width="9" />
+          <path d="M452,400 C430,385 418,370 400,365" stroke-width="5" />
+          <path d="M454,382 C475,370 485,350 505,345" stroke-width="5" />
+          <path d="M450,360 C445,340 452,325 440,305" stroke-width="4" />
+          <path d="M412,368 C405,358 398,356 388,350" stroke-width="3" />
+          <path d="M490,350 C495,338 500,334 512,326" stroke-width="3" />
+        </g>
+        <!-- A lone figure on the cliff edge, cloak and headband ties in the wind -->
+        <g fill="#050507" transform="translate(242 362)">
+          <circle cx="0" cy="8" r="9" />
+          <path d="M-9,16 L9,16 L16,70 L-14,70 Z" />
+          <path d="M-12,20 C-30,30 -40,52 -52,64 L-16,62 Z" />
+          <path d="M6,6 C22,4 30,-2 44,0 C32,4 24,10 8,10 Z" />
+          <path d="M6,9 C20,12 28,10 40,16 C26,16 20,16 7,12 Z" />
+          <path d="M-6,70 L-8,78 L-1,78 L0,70 Z M4,70 L5,78 L12,78 L10,70 Z" />
+        </g>
+        {crows.map((c) => (
+          <g transform={`translate(${c.x} ${c.y}) scale(${c.s})`}>
+            <path class="crow" style={`animation-delay:${c.d}`} d="M-16,0 Q-8,-9 0,0 Q8,-9 16,0 Q8,-4 0,3 Q-8,-4 -16,0 Z" fill="#050507" />
+          </g>
+        ))}
+      </svg>
+      <RedCloud class="cloud c1" width={190} />
+      <RedCloud class="cloud c2" width={130} />
+      <RedCloud class="cloud c3" width={100} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; display: flex; align-items: center; padding: 56px 0 64px; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+
+  .who { display: flex; align-items: center; gap: 14px; margin: 0 0 26px; font-size: 0.92rem; line-height: 1.4; }
+  .who > span { display: flex; flex-direction: column; }
+  .handle { color: var(--text); }
+  .me { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border-strong); }
+  .name { margin: 0; font-size: clamp(3rem, 7.5vw, 5.4rem); line-height: 0.95; color: #fff; }
+  .lead { font-size: clamp(1.15rem, 2vw, 1.35rem); line-height: 1.5; color: #d8d4e2; max-width: 34ch; margin: 22px 0 14px; }
+  .creds { font-size: 0.92rem; color: var(--muted); margin: 0 0 28px; }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .links { display: inline-flex; gap: 14px; margin-left: 8px; }
+  .links a { color: var(--muted); display: inline-flex; }
+  .links a:hover { color: #fff; }
+  .stats { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 18px 0 0; margin: 34px 0 0; border-top: 1px solid var(--border); font-size: 0.92rem; color: var(--muted); }
+  .stats strong { color: #fff; font-family: var(--font-head); font-size: 1.15rem; margin-right: 2px; }
+
+  .scene { position: relative; aspect-ratio: 1; max-width: 560px; width: 100%; justify-self: center; }
+  .moon-svg { position: relative; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent); mask-image: linear-gradient(to bottom, #000 78%, transparent); }
+  .moon-ring { animation: spin 40s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .crow { transform-origin: 0 0; animation: flap 0.9s ease-in-out infinite; }
+  @keyframes flap { 50% { transform: scaleY(-0.6); } }
+
+  .scene :global(.cloud) { position: absolute; }
+  .scene :global(.c1) { top: 14%; left: -12%; animation: drift 18s ease-in-out infinite; }
+  .scene :global(.c2) { top: 52%; right: -6%; animation: drift 22s ease-in-out infinite reverse; }
+  .scene :global(.c3) { top: 2%; right: 12%; opacity: 0.85; animation: drift 26s ease-in-out infinite; }
+  @keyframes drift { 50% { transform: translateX(30px) translateY(-8px); } }
+
+
+  @media (max-width: 900px) {
+    .hero { min-height: auto; padding-top: 24px; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .scene { order: -1; max-width: 340px; }
+  }
+</style>

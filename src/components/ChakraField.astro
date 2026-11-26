@@ -1,0 +1,112 @@
+---
+// Fixed background canvas: drifting leaves and rising chakra embers.
+---
+<canvas id="chakra-field" aria-hidden="true"></canvas>
+<style>
+  #chakra-field { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: .65; }
+</style>
+<script>
+  const canvas = document.getElementById('chakra-field') as HTMLCanvasElement;
+  const ctx = canvas.getContext('2d')!;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w = 0, h = 0, dpr = 1;
+
+  type P = { x: number; y: number; vx: number; vy: number; r: number; a: number; va: number; kind: 'leaf' | 'ember'; hue: string; life: number };
+  const parts: P[] = [];
+  const leafColors = ['#3f7d3a', '#5a9a3c', '#c9762b', '#a8441f', '#d9a441'];
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = canvas.width = innerWidth * dpr;
+    h = canvas.height = innerHeight * dpr;
+  }
+
+  function spawn(kind: P['kind'], anywhere = false): P {
+    const leaf = kind === 'leaf';
+    return {
+      kind,
+      x: Math.random() * w,
+      y: anywhere ? Math.random() * h : leaf ? -20 * dpr : h + 10 * dpr,
+      vx: (leaf ? 0.25 + Math.random() * 0.5 : (Math.random() - 0.5) * 0.2) * dpr,
+      vy: (leaf ? 0.35 + Math.random() * 0.55 : -(0.25 + Math.random() * 0.6)) * dpr,
+      r: (leaf ? 5 + Math.random() * 5 : 0.8 + Math.random() * 1.8) * dpr,
+      a: Math.random() * Math.PI * 2,
+      va: (Math.random() - 0.5) * 0.04,
+      hue: leaf ? leafColors[(Math.random() * leafColors.length) | 0] : Math.random() < 0.7 ? '255,122,26' : '224,38,63',
+      life: Math.random(),
+    };
+  }
+
+  function drawLeaf(p: P) {
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.a);
+    ctx.globalAlpha = 0.55;
+    ctx.fillStyle = p.hue;
+    ctx.beginPath();
+    ctx.moveTo(0, -p.r);
+    ctx.quadraticCurveTo(p.r * 0.9, 0, 0, p.r);
+    ctx.quadraticCurveTo(-p.r * 0.9, 0, 0, -p.r);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,.35)';
+    ctx.lineWidth = 0.8 * dpr;
+    ctx.beginPath();
+    ctx.moveTo(0, -p.r);
+    ctx.lineTo(0, p.r);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawEmber(p: P) {
+    const flicker = 0.4 + 0.6 * Math.abs(Math.sin(p.life * 6));
+    const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+    g.addColorStop(0, `rgba(${p.hue},${0.9 * flicker})`);
+    g.addColorStop(1, `rgba(${p.hue},0)`);
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function init() {
+    resize();
+    parts.length = 0;
+    const area = (innerWidth * innerHeight) / 1e6;
+    const leaves = Math.round(10 * area + 6);
+    const embers = Math.round(30 * area + 14);
+    for (let i = 0; i < leaves; i++) parts.push(spawn('leaf', true));
+    for (let i = 0; i < embers; i++) parts.push(spawn('ember', true));
+  }
+
+  let t = 0;
+  function tick() {
+    t += 0.01;
+    ctx.clearRect(0, 0, w, h);
+    for (let i = 0; i < parts.length; i++) {
+      const p = parts[i];
+      p.life += 0.005;
+      if (p.kind === 'leaf') {
+        p.x += p.vx + Math.sin(t + p.life * 4) * 0.6 * dpr;
+        p.y += p.vy;
+        p.a += p.va;
+        drawLeaf(p);
+        if (p.y > h + 30 * dpr || p.x > w + 30 * dpr) parts[i] = spawn('leaf');
+      } else {
+        p.x += p.vx + Math.sin(t * 2 + p.life * 10) * 0.25 * dpr;
+        p.y += p.vy;
+        drawEmber(p);
+        if (p.y < -20 * dpr) parts[i] = spawn('ember');
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  init();
+  addEventListener('resize', resize);
+  if (reduce) {
+    // Draw one still frame instead of animating.
+    parts.forEach((p) => (p.kind === 'leaf' ? drawLeaf(p) : drawEmber(p)));
+  } else {
+    requestAnimationFrame(tick);
+  }
+</script>

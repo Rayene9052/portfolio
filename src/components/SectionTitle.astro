@@ -1,0 +1,9 @@
+---
+// Section heading with a hanko (seal stamp) kanji. `eyebrow` is kept for the screen-reader label only.
+interface Props { kanji: string; eyebrow?: string; title: string }
+const { kanji, eyebrow, title } = Astro.props;
+---
+<div class="section-title">
+  <span class="hanko" aria-hidden="true">{kanji}</span>
+  <h2>{title}{eyebrow && <span class="sr-only"> ({eyebrow})</span>}</h2>
+</div>
