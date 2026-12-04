@@ -59,7 +59,7 @@ After registering and logging in, the **Create Note** page reveals a **"Preview"
 Let's test if the application processes template expressions:
 
 ```bash
-## Test basic math expression
+# Test basic math expression
 curl -X POST http://localhost:5000/preview \
   -H "Cookie: session=YOUR_SESSION_COOKIE" \
   -d "content={{7*7}}"
@@ -79,7 +79,7 @@ This confirms two things:
 Through trial and error, we discover that these patterns and keywords are blocked:
 
 ```bash
-## Test various common SSTI patterns
+# Test various common SSTI patterns
 curl -X POST http://localhost:5000/preview \
   -H "Cookie: session=YOUR_SESSION_COOKIE" \
   -d "content={{7*7}}"           # Blocked: {{ }}

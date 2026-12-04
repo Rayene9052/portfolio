@@ -182,6 +182,7 @@ export const CTF_RESULTS = [
   { event: 'Securicon CTF Finals', year: 2026, rank: 1, team: '0_2_H (Zero to Hero)', organizer: 'Securinets ISI × Securinets ISET Zaghouan', note: 'Scenario-based finals, after also winning the Jeopardy qualifiers' },
   { event: 'CyberSummit 4.0 CTF', year: 2026, rank: 2, team: 'PixelPioneers25', points: 18592, organizer: 'CyberTrace ISSATSo × CyberTrace ESPITA', note: 'Mainly web, plus crypto and misc' },
   { event: 'Pioneers25 CTF', year: 2026, team: 'PixelPioneers25', organizer: 'PixelPioneers25 × SecuriNets ISTIC', note: 'Organized: 346 players, 173 teams, 73 challenges. I wrote the web category', link: '/writeups/pioneers25-web-challenges/' },
+  { event: 'Mangekyo Local CTF', year: 2026, team: 'PixelPioneers25', organizer: 'SecuriNets ISTIC', note: 'Challenge author: I wrote the web category, 11 challenges from warmup to SSRF', link: '/writeups/mangekyo-local-ctf/' },
   { event: 'DarkNets CTF 3.0', year: 2025, rank: 3, team: 'PixelPioneers25', organizer: 'SecuriNets ENSIT' },
   { event: 'Unbreaking News Hackathon 2025', year: 2025, rank: 2, team: 'PixelPioneers25', organizer: 'Securinets × INSAT Press Club', note: 'Built Histified, a media verification platform', link: '/projects/histified/' },
   { event: 'Cat The Flag CTF', year: 2025, rank: 1, team: 'PixelPioneers25', organizer: 'Securinets ENIT' },
@@ -203,6 +204,7 @@ export const HTB_MACHINES = [
 
 export const COMMUNITY = [
   { title: 'Organizer & web author · Pioneers25 CTF', text: 'Built our team\'s CTF from scratch with SecuriNets ISTIC: challenges, platform and media.' },
+  { title: 'Web author · Mangekyo Local CTF', text: 'Wrote the web category for SecuriNets ISTIC\'s Naruto-themed on-site CTF.' },
   { title: 'Organizing committee · Securinets CyberCamp 5.0', text: 'Two-day AWS cloud security bootcamp at INSAT, covering blue team and red team tactics.' },
   { title: 'Captain · PixelPioneers25', text: 'Leading the team through CTFs across Tunisia.' },
 ];

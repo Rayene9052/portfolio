@@ -192,14 +192,14 @@ orderBy: "(CASE WHEN (1=1) THEN id ELSE message END)"
 
 **Verify:**  
 ```graphql
-## TRUE case - should return first id = "1"
+# TRUE case - should return first id = "1"
 {
   systemLogs(filter: "all", orderBy: "(CASE WHEN 1=1 THEN id ELSE message END)") {
     id message
   }
 }
 
-## FALSE case - should return first id = "5"  
+# FALSE case - should return first id = "5"  
 {
   systemLogs(filter: "all", orderBy: "(CASE WHEN 1=2 THEN id ELSE message END)") {
     id message

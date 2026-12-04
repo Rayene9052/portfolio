@@ -19,7 +19,7 @@ And we're given a python code
 ```
 import gdb 
 
-## gdb -x jail.py main
+# gdb -x jail.py main
 gdb.execute("start")
 
 while 1:

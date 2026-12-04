@@ -94,7 +94,7 @@ There's a security filter blocking dangerous keywords.
 Through systematic testing, we discover these patterns are blocked:
 
 ```bash
-## These all trigger "Blocked keyword detected"
+# These all trigger "Blocked keyword detected"
 @using
 @{
 System.IO
