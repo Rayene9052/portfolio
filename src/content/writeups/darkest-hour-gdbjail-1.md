@@ -4,6 +4,7 @@ description: "A GDB session behind a blacklist that only blocks the python comma
 date: 2025-02-16
 ctf: Darkest Hour CTF
 category: Misc
+difficulty: Easy
 tags: [jail, gdb]
 source: https://github.com/Rayene9052/darkest-hour-ctf-writeups/tree/HEAD/Misc/GDBjail1
 ---

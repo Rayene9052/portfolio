@@ -2,12 +2,12 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import SectionTitle from '../components/SectionTitle.astro';
-import WriteupRow from '../components/WriteupRow.astro';
+import WriteupCover from '../components/WriteupCover.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { CERTS, CTF_RESULTS, HTB_MACHINES, JUTSU, SITE } from '../config';
 import { getProjects, getWriteups } from '../utils';
 
-const writeups = await getWriteups();
+const writeups = (await getWriteups()).filter((w) => !w.data.recap);
 const projects = await getProjects();
 const podiums = CTF_RESULTS.filter((r) => r.rank && r.rank <= 3);
 const earned = CERTS.filter((c) => !c.inProgress);
@@ -30,8 +30,8 @@ const ordinal = (n: number) => (n === 1 ? '1st' : n === 2 ? '2nd' : n === 3 ? '3
           <SectionTitle kanji="巻" title="Latest writeups" />
           <a class="link-arrow" href="/writeups/">All {writeups.length}</a>
         </div>
-        <div>
-          {writeups.slice(0, 6).map((w) => <WriteupRow entry={w} />)}
+        <div class="latest">
+          {writeups.slice(0, 4).map((w) => <WriteupCover entry={w} />)}
         </div>
       </div>
 
@@ -121,6 +121,8 @@ const ordinal = (n: number) => (n === 1 ? '1st' : n === 2 ? '2nd' : n === 3 ? '3
 </Base>
 
 <style>
+  .latest { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 28px; }
+  @media (max-width: 560px) { .latest { grid-template-columns: 1fr; } }
   .two { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 56px; align-items: start; }
 
   .board { list-style: none; margin: 0; padding: 0; }

@@ -4,6 +4,7 @@ description: "An AI chatbot challenge with source code: reading it shows exactly
 date: 2025-02-16
 ctf: Darkest Hour CTF
 category: Web
+difficulty: Easy
 tags: [ai, prompt-injection, source-review]
 source: https://github.com/Rayene9052/darkest-hour-ctf-writeups/tree/HEAD/Web/Gaslighter
 ---

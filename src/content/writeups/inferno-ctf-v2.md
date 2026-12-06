@@ -6,6 +6,7 @@ ctf: INFERNO CTF v2
 category: Web
 tags: [race-condition, graphql, sqli, ssrf, toctou, jwt]
 source: https://github.com/Rayene9052/INFERNO_CTF_V2_Web_Writeups
+recap: true
 ---
 
 INFERNO CTF v2 had a web category where every challenge hid its bug behind a believable feature. Here is the full

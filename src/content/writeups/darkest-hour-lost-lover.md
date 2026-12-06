@@ -4,6 +4,7 @@ description: "Tracking a stolen ruby necklace across a letter, social media, the
 date: 2025-02-16
 ctf: Darkest Hour CTF
 category: OSINT
+difficulty: Easy-Medium
 tags: [osint, wayback-machine, social-media, what3words]
 source: https://github.com/Rayene9052/darkest-hour-ctf-writeups/tree/HEAD/Osint
 ---

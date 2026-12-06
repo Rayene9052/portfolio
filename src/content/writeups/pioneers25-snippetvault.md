@@ -4,6 +4,7 @@ description: "Blind boolean SQLi, a WAF-bypass admin login, a PIN unlock, then c
 date: 2026-03-24
 ctf: Pioneers25 CTF
 category: Web
+difficulty: Hard
 tags: [challenge-author, sqli, command-injection, rce]
 source: https://github.com/Rayene9052/Pioneers25CTF-Web-Writeups/tree/HEAD/Web_Challenges/SnippetVault
 ---

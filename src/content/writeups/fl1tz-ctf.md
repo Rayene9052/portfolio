@@ -6,6 +6,7 @@ ctf: FL1TZ CTF
 category: Multi
 tags: [crypto, reverse, cbc, solvers, podium]
 source: https://github.com/Rayene9052/Fl1TZ_CTF
+recap: true
 ---
 
 FL1TZ CTF ended with **PixelPioneers25 in 2nd place**.

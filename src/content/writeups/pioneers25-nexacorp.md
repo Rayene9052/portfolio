@@ -4,6 +4,7 @@ description: "Four-step chain on a GraphQL portal: endpoint discovery, an intros
 date: 2026-03-24
 ctf: Pioneers25 CTF
 category: Web
+difficulty: Medium-Hard
 tags: [challenge-author, graphql, mass-assignment, sqli]
 source: https://github.com/Rayene9052/Pioneers25CTF-Web-Writeups/tree/HEAD/Web_Challenges/nexacorps/graphql-challenge
 ---

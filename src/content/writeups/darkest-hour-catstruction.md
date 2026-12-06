@@ -4,6 +4,7 @@ description: "The usual recon comes up empty, so the solve starts from the page 
 date: 2025-02-16
 ctf: Darkest Hour CTF
 category: Web
+difficulty: Easy
 tags: [web, source-review]
 source: https://github.com/Rayene9052/darkest-hour-ctf-writeups/tree/HEAD/Web/Catsruction
 ---

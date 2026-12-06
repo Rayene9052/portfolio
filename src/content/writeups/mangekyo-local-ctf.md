@@ -5,6 +5,7 @@ date: 2026-02-11
 ctf: Mangekyo Local CTF
 category: Web
 tags: [challenge-author, sqli, ssti, ssrf, jwt, idor]
+recap: true
 ---
 
 **Mangekyo Local CTF** was an on-site, Naruto-themed CTF organized by **SecuriNets ISTIC** at ISTIC Borj Cedria. I

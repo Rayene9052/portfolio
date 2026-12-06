@@ -4,6 +4,7 @@ description: "RSA with e = 17, a 16-byte flag and a partially known prefix. Sett
 date: 2025-02-16
 ctf: Darkest Hour CTF
 category: Crypto
+difficulty: Easy-Medium
 tags: [rsa, small-exponent]
 source: https://github.com/Rayene9052/darkest-hour-ctf-writeups/tree/HEAD/Crypto/Bounds
 ---

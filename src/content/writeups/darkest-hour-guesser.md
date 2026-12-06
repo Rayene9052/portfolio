@@ -4,6 +4,7 @@ description: "Guess a secret six-letter word from scores computed modulo 29. Mod
 date: 2025-02-16
 ctf: Darkest Hour CTF
 category: Crypto
+difficulty: Medium
 tags: [modular-arithmetic, netcat, python]
 source: https://github.com/Rayene9052/darkest-hour-ctf-writeups/tree/HEAD/Crypto/Guesser
 ---

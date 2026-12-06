@@ -4,6 +4,7 @@ description: "A plain register and login page, where the real challenge is the s
 date: 2025-02-16
 ctf: Darkest Hour CTF
 category: Crypto
+difficulty: Medium
 tags: [cookies, encoding, cyberchef]
 source: https://github.com/Rayene9052/darkest-hour-ctf-writeups/tree/HEAD/Crypto/Cookie
 ---

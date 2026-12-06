@@ -4,6 +4,7 @@ description: "The server only says 'True Love!' when both coordinates fall insid
 date: 2025-02-16
 ctf: Darkest Hour CTF
 category: Misc
+difficulty: Easy-Medium
 tags: [math, netcat]
 source: https://github.com/Rayene9052/darkest-hour-ctf-writeups/tree/HEAD/Misc/Love%20Match
 ---

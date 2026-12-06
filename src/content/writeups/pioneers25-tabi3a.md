@@ -4,6 +4,7 @@ description: "An Express flower API guards 'The Forbidden Garden' with a middlew
 date: 2026-03-24
 ctf: Pioneers25 CTF
 category: Web
+difficulty: Medium-Hard
 tags: [challenge-author, hpp, express, authz-bypass]
 source: https://github.com/Rayene9052/Pioneers25CTF-Web-Writeups/tree/HEAD/Web_Challenges/Tabi3a_Jemila
 ---

@@ -4,6 +4,7 @@ description: "ChromaLeak's multi-pass CSS sanitizer misses non-hex escapes, and 
 date: 2026-03-24
 ctf: Pioneers25 CTF
 category: Web
+difficulty: Hard
 tags: [challenge-author, css-injection, xs-leak, admin-bot]
 source: https://github.com/Rayene9052/Pioneers25CTF-Web-Writeups/tree/HEAD/Web_Challenges/Alwen_Jemila
 ---

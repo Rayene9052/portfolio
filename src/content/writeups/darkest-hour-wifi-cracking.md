@@ -4,6 +4,7 @@ description: "Crack the password of a real Wi-Fi network at the venue, with a US
 date: 2025-02-16
 ctf: Darkest Hour CTF
 category: Misc
+difficulty: Easy
 tags: [wifi, wpa, wifite]
 source: https://github.com/Rayene9052/darkest-hour-ctf-writeups/tree/HEAD/Misc/Wifi%20cracking
 ---

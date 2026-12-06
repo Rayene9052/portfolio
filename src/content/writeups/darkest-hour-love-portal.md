@@ -4,6 +4,7 @@ description: "Local file inclusion across the portal's pages, decoding base64 re
 date: 2025-02-16
 ctf: Darkest Hour CTF
 category: Web
+difficulty: Easy-Medium
 tags: [lfi, php, base64]
 source: https://github.com/Rayene9052/darkest-hour-ctf-writeups/tree/HEAD/Web/Love%20Portal
 ---

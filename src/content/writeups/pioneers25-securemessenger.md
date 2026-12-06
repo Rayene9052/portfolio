@@ -4,6 +4,7 @@ description: "Template previews rendered server-side with RazorLight in ASP.NET 
 date: 2026-03-24
 ctf: Pioneers25 CTF
 category: Web
+difficulty: Hard
 tags: [challenge-author, ssti, dotnet, razor]
 source: https://github.com/Rayene9052/Pioneers25CTF-Web-Writeups/tree/HEAD/Web_Challenges/SecureMessenger
 ---

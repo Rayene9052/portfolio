@@ -15,6 +15,8 @@ const writeups = defineCollection({
     tags: z.array(z.string()).default([]),
     source: z.string().url().optional(),
     cover: z.string().optional(),
+    // An event overview: shown as the event's intro on the writeups page, not as a challenge.
+    recap: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),
 });

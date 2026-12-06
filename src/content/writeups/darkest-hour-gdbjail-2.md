@@ -4,6 +4,7 @@ description: "The whitelist sequel: escape GDB with just five allowed commands."
 date: 2025-02-16
 ctf: Darkest Hour CTF
 category: Misc
+difficulty: Medium
 tags: [jail, gdb]
 source: https://github.com/Rayene9052/darkest-hour-ctf-writeups/tree/HEAD/Misc/GDBjail2
 ---

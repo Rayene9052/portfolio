@@ -6,6 +6,7 @@ ctf: Pioneers25 CTF
 category: Web
 tags: [challenge-author, nosqli, ssti, graphql, css-injection, hpp]
 source: https://github.com/Rayene9052/Pioneers25CTF-Web-Writeups
+recap: true
 ---
 
 For **Pioneers25 CTF**, organized by my team **PixelPioneers25**, I wrote the web category. Every challenge ships

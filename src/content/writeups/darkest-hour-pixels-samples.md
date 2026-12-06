@@ -4,6 +4,7 @@ description: "A homemade SSTV-style image-to-audio conversion hides a picture in
 date: 2025-02-16
 ctf: Darkest Hour CTF
 category: Misc
+difficulty: Medium
 tags: [steganography, audio, sox]
 source: https://github.com/Rayene9052/darkest-hour-ctf-writeups/tree/HEAD/Misc/Pixels%26Samples
 ---

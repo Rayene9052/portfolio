@@ -4,6 +4,7 @@ description: "A 'zero-knowledge' note app whose live preview feeds render_templa
 date: 2026-03-24
 ctf: Pioneers25 CTF
 category: Web
+difficulty: Medium-Hard
 tags: [challenge-author, ssti, jinja2, waf-bypass]
 source: https://github.com/Rayene9052/Pioneers25CTF-Web-Writeups/tree/HEAD/Web_Challenges/CipherNote
 ---

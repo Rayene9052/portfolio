@@ -4,6 +4,7 @@ description: "The harder, no-source sequel: prompting the chatbot until it says 
 date: 2025-02-16
 ctf: Darkest Hour CTF
 category: Web
+difficulty: Easy-Medium
 tags: [ai, prompt-injection]
 source: https://github.com/Rayene9052/darkest-hour-ctf-writeups/tree/HEAD/Web/Gaslighter2
 ---

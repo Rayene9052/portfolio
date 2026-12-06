@@ -4,6 +4,7 @@ description: "An Express + MongoDB admin search passes user input straight into 
 date: 2026-03-24
 ctf: Pioneers25 CTF
 category: Web
+difficulty: Hard
 tags: [challenge-author, nosqli, mongodb, blind]
 source: https://github.com/Rayene9052/Pioneers25CTF-Web-Writeups/tree/HEAD/Web_Challenges/True_Warrior
 ---

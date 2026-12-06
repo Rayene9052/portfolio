@@ -4,6 +4,7 @@ description: "Someone draws their passwords. Volatility pulls the drawing out of
 date: 2025-02-16
 ctf: Darkest Hour CTF
 category: Forensics
+difficulty: Medium
 tags: [memory-forensics, volatility, gimp]
 source: https://github.com/Rayene9052/darkest-hour-ctf-writeups/tree/HEAD/Forensics/Sketchy
 ---
