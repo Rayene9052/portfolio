@@ -35,6 +35,11 @@ export async function getProjects() {
   );
 }
 
+export async function getReviews() {
+  const all = await getCollection('reviews', ({ data }) => !data.draft);
+  return all.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+}
+
 // Points of an Archimedean spiral, used for the Uzumaki-style logo and headband.
 export function spiralPath(turns = 2.6, step = 0.18, scale = 1.6) {
   let d = '';

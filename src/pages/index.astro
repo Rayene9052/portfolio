@@ -94,7 +94,10 @@ const ordinal = (n: number) => (n === 1 ? '1st' : n === 2 ? '2nd' : n === 3 ? '3
               <span class="code mono">{c.short}</span>
               <span>
                 {c.name}
-                <span class="by">{c.issuer}{c.inProgress ? ' · in progress' : c.date ? ` · ${c.date}` : ''}</span>
+                <span class="by">
+                  {c.issuer}{c.inProgress ? ' · in progress' : c.date ? ` · ${c.date}` : ''}
+                  {c.review && <> · <a href={c.review}>my review</a></>}
+                </span>
               </span>
             </li>
           ))}

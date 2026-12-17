@@ -14,6 +14,7 @@ const certs = limit ? CERTS.slice(0, limit) : CERTS;
         <span class="mono issuer">{c.issuer}{c.date && ` · ${c.date}`}</span>
         <h3>{c.name}</h3>
         <p class="muted">{c.detail}</p>
+        {c.review && <a class="link-arrow review" href={c.review}>Read my review</a>}
       </div>
     </article>
   ))}
@@ -58,6 +59,7 @@ const certs = limit ? CERTS.slice(0, limit) : CERTS;
     border: 1px solid var(--c);
   }
   .soon .info { padding-top: 14px; }
+  .review { margin-top: 8px; }
   .issuer { font-size: 0.78rem; color: var(--muted); }
   h3 { margin: 2px 0 2px; font-size: 1.02rem; line-height: 1.3; }
   p { margin: 0; font-size: 0.85rem; }

@@ -28,6 +28,7 @@ export const CERTS = [
     detail: 'Attacking & Defending Active Directory lab',
     date: 'Oct 2026',
     color: 'var(--red)',
+    review: '/reviews/crtp/',
   },
   {
     name: 'Certified Cyber Security Analyst',

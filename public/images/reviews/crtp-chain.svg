@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="'IBM Plex Sans','Segoe UI',system-ui,sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#e0263f"/></marker>
+  </defs>
+  <rect width="640" height="300" fill="#0d0d14"/>
+  <g fill="#13131c" stroke="#3a3a52" stroke-width="1.5">
+    <rect x="20" y="30" width="240" height="80" rx="5"/>
+    <rect x="380" y="30" width="240" height="80" rx="5"/>
+    <rect x="380" y="190" width="240" height="80" rx="5"/>
+    <rect x="20" y="190" width="240" height="80" rx="5"/>
+  </g>
+  <g fill="#ffffff" font-size="21" font-weight="600" text-anchor="middle">
+    <text x="140" y="77">Enumerate</text>
+    <text x="500" y="77">Find something</text>
+    <text x="500" y="224">What does it</text>
+    <text x="500" y="251">give me?</text>
+    <text x="140" y="224">Use it, get</text>
+    <text x="140" y="251">new access</text>
+  </g>
+  <g fill="none" stroke="#e0263f" stroke-width="2.5" marker-end="url(#a)">
+    <path d="M268,70 H370"/>
+    <path d="M500,118 V180"/>
+    <path d="M372,230 H270"/>
+    <path d="M140,182 V120"/>
+  </g>
+  <text x="320" y="157" fill="#9b97ab" font-size="19" text-anchor="middle">and again, until the last machine</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" font-family="'IBM Plex Sans','Segoe UI',system-ui,sans-serif">
+  <rect width="640" height="250" fill="#0d0d14"/>
+  <text x="20" y="38" fill="#ffffff" font-size="21" font-weight="700">How my exam went</text>
+
+  <!-- 24px per hour, 0 h at x=20 -->
+  <rect x="20" y="84" width="600" height="56" fill="none" stroke="#3a3a52" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <rect x="20" y="84" width="264" height="56" fill="#e0263f"/>
+  <rect x="284" y="84" width="144" height="56" fill="#26263a"/>
+  <rect x="428" y="84" width="96" height="56" fill="#ff7a1a"/>
+  <text x="152" y="119" fill="#ffffff" font-size="20" font-weight="700" text-anchor="middle">Exam, 11 h</text>
+  <text x="356" y="119" fill="#ece8f4" font-size="20" text-anchor="middle">Sleep</text>
+  <text x="476" y="119" fill="#160800" font-size="20" font-weight="700" text-anchor="middle">Report</text>
+  <text x="476" y="72" fill="#ffb347" font-size="18" text-anchor="middle">4 h</text>
+
+  <path d="M20,154 V166 H524 V154" fill="none" stroke="#9b97ab" stroke-width="1.5"/>
+  <text x="272" y="192" fill="#ece8f4" font-size="19" text-anchor="middle">Everything done in under 21 h</text>
+  <path d="M620,84 V166" stroke="#9b97ab" stroke-width="1.5"/>
+  <text x="620" y="192" fill="#9b97ab" font-size="18" text-anchor="end">25 h limit</text>
+  <text x="20" y="228" fill="#9b97ab" font-size="18">After the 25 hours, you still get 48 more for the report.</text>
+</svg>

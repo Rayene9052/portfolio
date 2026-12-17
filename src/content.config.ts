@@ -37,4 +37,22 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { writeups, projects };
+// Certification reviews, linked from the matching entry in CERTS (src/config.ts).
+const reviews = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/reviews' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    date: z.coerce.date(),
+    cert: z.string(),
+    issuer: z.string(),
+    difficulty: z
+      .enum(['Easy', 'Easy-Medium', 'Medium', 'Medium-Hard', 'Hard', 'Insane'])
+      .optional(),
+    tags: z.array(z.string()).default([]),
+    link: z.string().url().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { writeups, projects, reviews };

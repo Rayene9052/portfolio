@@ -102,16 +102,25 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 <script>
   const bar = document.getElementById('progress-bar')!;
   const tocLinks = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  let clicked: HTMLAnchorElement | undefined;
   const onScroll = () => {
     const max = document.documentElement.scrollHeight - innerHeight;
     bar.style.width = `${max > 0 ? (scrollY / max) * 100 : 0}%`;
+    // A section is current once its heading passes a line near the top. Over the last screen of scrolling that line
+    // slides down to the bottom, because the final headings can't scroll up as far as the top.
+    const span = Math.min(innerHeight, max);
+    const left = Math.max(0, max - scrollY);
+    const line = left < span ? innerHeight - (innerHeight - 140) * (left / span) : 140;
     let current: HTMLAnchorElement | undefined;
     for (const a of tocLinks) {
       const el = document.getElementById(decodeURIComponent(a.hash.slice(1)));
-      if (el && el.getBoundingClientRect().top < 140) current = a;
+      if (el && el.getBoundingClientRect().top < line) current = a;
     }
-    tocLinks.forEach((a) => a.classList.toggle('active', a === current));
+    tocLinks.forEach((a) => a.classList.toggle('active', a === (clicked ?? current)));
   };
+  // A clicked entry stays highlighted until the reader scrolls again.
+  ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach((e) => addEventListener(e, () => (clicked = undefined), { passive: true }));
+  tocLinks.forEach((a) => a.addEventListener('click', () => { clicked = a; onScroll(); }));
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 </script>
