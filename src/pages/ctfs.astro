@@ -11,6 +11,7 @@ const summary = [
   { label: '2nd place', value: count(2), tier: 'silver' },
   { label: '3rd place', value: count(3), tier: 'bronze' },
   { label: 'HTB machines', value: HTB_MACHINES.length, tier: 't-htb', href: SITE.hackthebox },
+  { label: 'Hack The Box rank', value: SITE.htbRank, tier: 't-htb', href: SITE.hackthebox },
   { label: 'TryHackMe', value: SITE.thmRank, tier: 't-thm', href: SITE.tryhackme },
 ];
 const years = [...new Set(CTF_RESULTS.map((r) => r.year))];
@@ -62,7 +63,7 @@ const years = [...new Set(CTF_RESULTS.map((r) => r.year))];
       <div class="section-head">
         <SectionTitle kanji="箱" eyebrow="Hack The Box" title="Machines Owned" />
         <div class="plat">
-          <a class="btn btn-ghost" href={SITE.hackthebox} target="_blank" rel="noopener">HTB profile</a>
+          <a class="btn btn-ghost" href={SITE.hackthebox} target="_blank" rel="noopener">Hack The Box · {SITE.htbRank}</a>
           <a class="btn btn-ghost" href={SITE.tryhackme} target="_blank" rel="noopener">TryHackMe · {SITE.thmRank}</a>
         </div>
       </div>

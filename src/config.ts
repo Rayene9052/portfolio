@@ -16,6 +16,7 @@ export const SITE = {
   hackthebox: 'https://profile.hackthebox.com/profile/019d3d3e-c84b-722f-9038-ac0234111210',
   tryhackme: 'https://tryhackme.com/p/Rayene9052',
   thmRank: 'Top 1%',
+  htbRank: 'Professional',
   email: 'rayene.knani@insat.ucar.tn', // leave empty to hide the mail button
 };
 
